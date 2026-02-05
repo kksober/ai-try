@@ -1,0 +1,16 @@
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') {
+      steps {
+        git branch: 'main', url: 'YOUR_GIT_REPO_URL'
+      }
+    }
+    stage('Deploy') {
+      steps {
+        sh 'chmod +x deploy/jenkins/deploy.sh'
+        sh 'deploy/jenkins/deploy.sh'
+      }
+    }
+  }
+}

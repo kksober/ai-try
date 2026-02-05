@@ -1,0 +1,7 @@
+.env
+backend/uploads/
+backend/outputs/
+backend/history.db
+backend/__pycache__/
+frontend/node_modules/
+frontend/dist/
