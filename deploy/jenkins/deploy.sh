@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_DIR=/opt/ai-tryon
+APP_DIR=/opt/ai-try
 BACKEND_DIR=$APP_DIR/backend
 FRONTEND_DIR=$APP_DIR/frontend
-FRONTEND_DIST=/var/www/ai-tryon-frontend
+FRONTEND_DIST=/var/www/ai-try-frontend
 
 # 1) Backend
 cd $BACKEND_DIR
@@ -22,4 +22,3 @@ cp -r dist/* $FRONTEND_DIST/
 # 3) Nginx reload
 nginx -t
 systemctl reload nginx
-

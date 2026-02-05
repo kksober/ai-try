@@ -11,17 +11,17 @@
 
 ### 1) 创建目录
 ```bash
-sudo mkdir -p /opt/ai-tryon
-sudo mkdir -p /var/www/ai-tryon-frontend
+sudo mkdir -p /opt/ai-try
+sudo mkdir -p /var/www/ai-try-frontend
 ```
 
 ### 2) 上传代码
 - 方式1：在 Jenkins 中拉取 Git 仓库
-- 方式2：手动上传并解压到 `/opt/ai-tryon`
+- 方式2：手动上传并解压到 `/opt/ai-try`
 
 ### 3) Python 依赖
 ```bash
-cd /opt/ai-tryon/backend
+cd /opt/ai-try/backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -29,14 +29,14 @@ pip install -r requirements.txt
 
 ### 4) Nginx 配置
 ```bash
-sudo cp /opt/ai-tryon/deploy/nginx/ai-tryon.conf /etc/nginx/conf.d/ai-tryon.conf
+sudo cp /opt/ai-try/deploy/nginx/ai-tryon.conf /etc/nginx/conf.d/ai-tryon.conf
 sudo nginx -t
 sudo systemctl restart nginx
 ```
 
 ### 5) systemd 服务
 ```bash
-sudo cp /opt/ai-tryon/deploy/systemd/ai-tryon-backend.service /etc/systemd/system/ai-tryon-backend.service
+sudo cp /opt/ai-try/deploy/systemd/ai-tryon-backend.service /etc/systemd/system/ai-tryon-backend.service
 sudo systemctl daemon-reload
 sudo systemctl enable ai-tryon-backend
 sudo systemctl start ai-tryon-backend
@@ -44,7 +44,7 @@ sudo systemctl start ai-tryon-backend
 
 ### 6) MySQL 初始化（可选）
 ```bash
-mysql -u root -p < /opt/ai-tryon/deploy/sql/init.sql
+mysql -u root -p < /opt/ai-try/deploy/sql/init.sql
 ```
 
 ## Jenkins 配置
